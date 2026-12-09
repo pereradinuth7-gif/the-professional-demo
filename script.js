@@ -1,7 +1,21 @@
 "use strict";
 
-const WHATSAPP_NUMBER = "94786788925";
-const WHATSAPP_BASE_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+const BUSINESS_CONTACT = Object.freeze({
+  displayPhone: "075 094 6206",
+  callNumber: "94786788925",
+  whatsappNumber: "94786788925"
+});
+const WHATSAPP_BASE_URL = `https://wa.me/${BUSINESS_CONTACT.whatsappNumber}`;
+
+function setupBusinessContactLinks() {
+  document.querySelectorAll("[data-call-link]").forEach((link) => {
+    link.href = `tel:+${BUSINESS_CONTACT.callNumber}`;
+  });
+
+  document.querySelectorAll("[data-display-phone]").forEach((element) => {
+    element.textContent = BUSINESS_CONTACT.displayPhone;
+  });
+}
 
 function openWhatsApp(message) {
   const url = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`;
@@ -108,6 +122,7 @@ function setCurrentYear() {
   });
 }
 
+setupBusinessContactLinks();
 setupNavigation();
 setupWhatsAppLinks();
 setupAppointmentForm();
